@@ -1,0 +1,19 @@
+{% extends 'website/base.html' %}
+
+{% block title %}403 Forbidden - {{ site_settings.site_name }}{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h1 class="display-1 text-warning">403</h1>
+            <h2>Access Forbidden</h2>
+            <p class="lead">You don't have permission to access this page.</p>
+            {% if exception %}
+            <div class="alert alert-warning">{{ exception }}</div>
+            {% endif %}
+            <a href="{% url 'website:home' %}" class="btn btn-primary mt-3">Return to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

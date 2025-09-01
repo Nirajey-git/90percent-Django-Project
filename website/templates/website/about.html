@@ -1,0 +1,329 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1>About Us</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="{% url 'website:home'%} %}">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">About Us</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="about-image mb-4 mb-lg-0">
+                    {% if home.about_image %}
+                        <img src="{{ home.about_image.url }}" alt="About Us" class="img-fluid rounded">
+                    {% else %}
+                        <img src="{% static 'images/about-default.jpg' %}" alt="About Us" class="img-fluid rounded">
+                    {% endif %}
+                    <div class="experience-box">
+                        <h3>25+</h3>
+                        <p>Years of Experience</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="section-header mb-4">
+                    <span class="subtitle">About Our Company</span>
+                    <h2>{{ home.about_title }}</h2>
+                </div>
+                <div class="about-content">
+                    {{ home.about_content|safe }}
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="about-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Professional Team</h4>
+                                <p>Our team consists of highly skilled professionals.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="about-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Quality Services</h4>
+                                <p>We provide top-notch services to our clients.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-buttons mt-4">
+                    <a href="{% url 'website:services'%} %}" class="btn btn-primary me-3">Our Services</a>
+                    <a href="{% url 'website:contact'%} %}" class="btn btn-outline-primary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="mission-vision py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <div class="mission-box">
+                    <div class="section-header mb-4">
+                        <span class="subtitle">Our Mission</span>
+                        <h2>Why Choose Us</h2>
+                    </div>
+                    <p>Our mission is to deliver exceptional services that exceed our clients' expectations. We strive to be the industry leader by providing innovative solutions and outstanding customer service.</p>
+                    <ul class="list-unstyled mission-list">
+                        <li><i class="fas fa-check-circle text-success me-2"></i> Customer Satisfaction</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i> Quality Services</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i> Professional Team</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i> 24/7 Support</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="vision-box">
+                    <div class="section-header mb-4">
+                        <span class="subtitle">Our Vision</span>
+                        <h2>Our Future Goals</h2>
+                    </div>
+                    <p>Our vision is to be the most trusted and preferred partner for our clients by consistently delivering superior quality services and innovative solutions that create value and exceed expectations.</p>
+                    <div class="vision-features">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="vision-feature">
+                                    <div class="vision-icon">
+                                        <i class="fas fa-bullseye"></i>
+                                    </div>
+                                    <h5>Our Mission</h5>
+                                    <p>To deliver exceptional services that exceed expectations.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="vision-feature">
+                                    <div class="vision-icon">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                    <h5>Our Vision</h5>
+                                    <p>To be the most trusted partner for our clients.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section py-5">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="subtitle">Our Team</span>
+            <h2>Meet Our Experts</h2>
+            <p>Our team of professionals is ready to help you with all your needs.</p>
+        </div>
+        <div class="row">
+            <!-- Team Member 1 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="team-member">
+                    <div class="team-img">
+                        <img src="{% static 'images/team-1.jpg' %}" alt="Team Member" class="img-fluid">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h4>John Doe</h4>
+                        <p>CEO & Founder</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Team Member 2 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="team-member">
+                    <div class="team-img">
+                        <img src="{% static 'images/team-2.jpg' %}" alt="Team Member" class="img-fluid">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h4>Jane Smith</h4>
+                        <p>Project Manager</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Team Member 3 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="team-member">
+                    <div class="team-img">
+                        <img src="{% static 'images/team-3.jpg' %}" alt="Team Member" class="img-fluid">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h4>Robert Johnson</h4>
+                        <p>Lead Developer</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Team Member 4 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="team-member">
+                    <div class="team-img">
+                        <img src="{% static 'images/team-4.jpg' %}" alt="Team Member" class="img-fluid">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h4>Sarah Williams</h4>
+                        <p>Marketing Head</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonial-section py-5 bg-light">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="subtitle">Testimonials</span>
+            <h2>What Our Clients Say</h2>
+            <p>Hear from our satisfied clients about our services.</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="testimonial-slider">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-item">
+                        <div class="testimonial-content">
+                            <div class="testimonial-icon">
+                                <i class="fas fa-quote-left"></i>
+                            </div>
+                            <p>"Working with this team has been an absolute pleasure. Their professionalism and attention to detail are unmatched. I highly recommend their services to anyone looking for quality work."</p>
+                            <div class="testimonial-author">
+                                <img src="{% static 'images/testimonial-1.jpg' %}" alt="Client" class="img-fluid">
+                                <div class="author-info">
+                                    <h5>Michael Brown</h5>
+                                    <span>CEO, Tech Solutions</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-item">
+                        <div class="testimonial-content">
+                            <div class="testimonial-icon">
+                                <i class="fas fa-quote-left"></i>
+                            </div>
+                            <p>"The team delivered exceptional results that exceeded our expectations. Their innovative approach and dedication to our project were evident throughout the entire process."</p>
+                            <div class="testimonial-author">
+                                <img src="{% static 'images/testimonial-2.jpg' %}" alt="Client" class="img-fluid">
+                                <div class="author-info">
+                                    <h5>Emily Davis</h5>
+                                    <span>Marketing Director, Innovate Inc.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-item">
+                        <div class="testimonial-content">
+                            <div class="testimonial-icon">
+                                <i class="fas fa-quote-left"></i>
+                            </div>
+                            <p>"I've worked with many service providers, but this team stands out for their professionalism, timely delivery, and exceptional customer service. Will definitely work with them again!"</p>
+                            <div class="testimonial-author">
+                                <img src="{% static 'images/testimonial-3.jpg' %}" alt="Client" class="img-fluid">
+                                <div class="author-info">
+                                    <h5>David Wilson</h5>
+                                    <span>Founder, Global Ventures</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5 text-center text-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h2 class="mb-4">Ready to work with us?</h2>
+                <p class="lead mb-4">Let's create something amazing together. Get in touch with us today to discuss your project.</p>
+                <div class="cta-buttons">
+                    <a href="{% url 'website:contact'%} %}" class="btn btn-light btn-lg me-3">Contact Us</a>
+                    <a href="{% url 'website:services'%} %}" class="btn btn-outline-light btn-lg">Our Services</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Testimonial Slider
+    $(document).ready(function(){
+        $('.testimonial-slider').slick({
+            dots: true,
+            infinite: true,
+            speed: 300,
+            slidesToShow: 1,
+            adaptiveHeight: true,
+            autoplay: true,
+            autoplaySpeed: 5000,
+            arrows: false,
+            responsive: [
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1,
+                        slidesToScroll: 1
+                    }
+                }
+            ]
+        });
+    });
+</script>
+{% endblock %}

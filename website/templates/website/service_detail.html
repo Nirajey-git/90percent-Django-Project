@@ -1,0 +1,218 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1>{{ service.title }}</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="{% url 'website:home'%} %}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'website:services'%} %}">Services</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ service.title }}</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Detail Section -->
+<section class="service-detail py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="service-detail-content">
+                    <div class="service-image mb-4">
+                        <img src="{% static 'images/service-detail.jpg' %}" alt="{{ service.title }}" class="img-fluid rounded">
+                    </div>
+                    <h2>{{ service.title }}</h2>
+                    <p>{{ service.description }}</p>
+                    
+                    <div class="service-features my-5">
+                        <h3 class="mb-4">Features</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul class="feature-list">
+                                    <li><i class="fas fa-check text-success me-2"></i> Professional Service</li>
+                                    <li><i class="fas fa-check text-success me-2"></i> Expert Team</li>
+                                    <li><i class="fas fa-check text-success me-2"></i> 24/7 Support</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="feature-list">
+                                    <li><i class="fas fa-check text-success me-2"></i> Affordable Pricing</li>
+                                    <li><i class="fas fa-check text-success me-2"></i> Quality Assurance</li>
+                                    <li><i class="fas fa-check text-success me-2"></i> On-time Delivery</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-benefits">
+                        <h3>Benefits</h3>
+                        <p>Our {{ service.title }} service is designed to help you achieve your goals efficiently and effectively. With our expert team and proven methodologies, we ensure that you get the best results.</p>
+                        
+                        <div class="benefit-item d-flex mb-3">
+                            <div class="benefit-icon me-3">
+                                <i class="fas fa-check-circle text-success"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h5>Expert Team</h5>
+                                <p class="mb-0">Our team of professionals has years of experience in delivering top-quality services.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item d-flex mb-3">
+                            <div class="benefit-icon me-3">
+                                <i class="fas fa-check-circle text-success"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h5>Custom Solutions</h5>
+                                <p class="mb-0">We provide tailored solutions to meet your specific needs and requirements.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item d-flex">
+                            <div class="benefit-icon me-3">
+                                <i class="fas fa-check-circle text-success"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h5>24/7 Support</h5>
+                                <p class="mb-0">Our support team is available round the clock to assist you with any queries.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="service-sidebar">
+                    <div class="sidebar-widget mb-4">
+                        <h4 class="widget-title">All Services</h4>
+                        <ul class="service-list">
+                            {% for item in other_services %}
+                            <li {% if item.id == service.id %}class="active"{% endif %}>
+                                <a href="{% url 'website:service_detail'%} item.slug %}">
+                                    <i class="fas fa-chevron-right me-2"></i> {{ item.title }}
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    
+                    <div class="sidebar-widget bg-light p-4 rounded">
+                        <h4 class="widget-title mb-3">Need Help?</h4>
+                        <p>Have questions about our services? We're here to help!</p>
+                        <a href="{% url 'website:contact'%} %}" class="btn btn-primary w-100">Contact Us</a>
+                    </div>
+                    
+                    <div class="sidebar-widget mt-4">
+                        <h4 class="widget-title">Download Brochure</h4>
+                        <div class="download-box bg-light p-3 rounded text-center">
+                            <i class="fas fa-file-pdf text-danger display-4 mb-3"></i>
+                            <h5>Our Services Brochure</h5>
+                            <p class="mb-3">Download our complete services brochure to learn more about what we offer.</p>
+                            <a href="#" class="btn btn-outline-primary">Download Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5 text-center text-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h2 class="mb-4">Ready to get started with our {{ service.title }} service?</h2>
+                <p class="lead mb-4">Contact us today to discuss your requirements and get a free consultation.</p>
+                <a href="{% url 'website:contact'%} %}" class="btn btn-light btn-lg">Get a Free Quote</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('{% static 'images/page-header-bg.jpg' %}') no-repeat center center/cover;
+        padding: 100px 0 60px;
+        color: #fff;
+    }
+    
+    .service-detail {
+        padding: 80px 0;
+    }
+    
+    .service-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+    }
+    
+    .feature-list {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .feature-list li {
+        margin-bottom: 10px;
+        padding-left: 10px;
+    }
+    
+    .service-sidebar .widget-title {
+        position: relative;
+        padding-bottom: 15px;
+        margin-bottom: 25px;
+        font-size: 20px;
+    }
+    
+    .service-sidebar .widget-title:after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 50px;
+        height: 3px;
+        background: #007B38;
+    }
+    
+    .service-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .service-list li {
+        margin-bottom: 10px;
+    }
+    
+    .service-list li a {
+        display: block;
+        padding: 10px 15px;
+        background: #f8f9fa;
+        color: #212529;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+    }
+    
+    .service-list li a:hover, 
+    .service-list li.active a {
+        background: #007B38;
+        color: #fff;
+        padding-left: 20px;
+    }
+    
+    .cta-section {
+        background: linear-gradient(rgba(0, 123, 56, 0.9), rgba(0, 123, 56, 0.9)), url('{% static 'images/cta-bg.jpg' %}') no-repeat center center/cover;
+    }
+</style>
+{% endblock %}

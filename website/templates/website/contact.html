@@ -1,0 +1,505 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1>Contact Us</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Contact</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-5 mb-5 mb-lg-0">
+                <div class="contact-info">
+                    <div class="section-header mb-5">
+                        <span class="subtitle">Get in Touch</span>
+                        <h2>Contact Us</h2>
+                        <p>We'd love to hear from you. Please fill out the form or use the contact information below.</p>
+                    </div>
+                    
+                    <div class="contact-info-item d-flex mb-4">
+                        <div class="contact-info-icon me-4">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-info-text">
+                            <h4>Our Location</h4>
+                            <p>{{ site_settings.address|default:"123 Business Street, City, Country" }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item d-flex mb-4">
+                        <div class="contact-info-icon me-4">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-info-text">
+                            <h4>Phone Number</h4>
+                            <p><a href="tel:{{ site_settings.phone|default:'+1234567890' }}">{{ site_settings.phone|default:"+1 (234) 567-890" }}</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item d-flex mb-4">
+                        <div class="contact-info-icon me-4">
+                            <i class="far fa-envelope"></i>
+                        </div>
+                        <div class="contact-info-text">
+                            <h4>Email Address</h4>
+                            <p><a href="mailto:{{ site_settings.email|default:'info@example.com' }}">{{ site_settings.email|default:"info@example.com" }}</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item d-flex">
+                        <div class="contact-info-icon me-4">
+                            <i class="far fa-clock"></i>
+                        </div>
+                        <div class="contact-info-text">
+                            <h4>Working Hours</h4>
+                            <p>Monday - Friday: 9:00 - 18:00<br>Saturday: 10:00 - 15:00<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links mt-5">
+                        <h5 class="mb-3">Follow Us</h5>
+                        <ul class="list-inline">
+                            {% if site_settings.facebook_url %}
+                            <li class="list-inline-item">
+                                <a href="{{ site_settings.facebook_url }}" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            </li>
+                            {% endif %}
+                            
+                            {% if site_settings.twitter_url %}
+                            <li class="list-inline-item">
+                                <a href="{{ site_settings.twitter_url }}" target="_blank"><i class="fab fa-twitter"></i></a>
+                            </li>
+                            {% endif %}
+                            
+                            {% if site_settings.linkedin_url %}
+                            <li class="list-inline-item">
+                                <a href="{{ site_settings.linkedin_url }}" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                            </li>
+                            {% endif %}
+                            
+                            {% if site_settings.instagram_url %}
+                            <li class="list-inline-item">
+                                <a href="{{ site_settings.instagram_url }}" target="_blank"><i class="fab fa-instagram"></i></a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-7">
+                <div class="contact-form bg-light p-4 p-md-5 rounded">
+                    <h3 class="mb-4">Send Us a Message</h3>
+                    
+                    {% if messages %}
+                    <div class="messages">
+                        {% for message in messages %}
+                        <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" role="alert">
+                            {{ message }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <form method="post" action="{% url 'core:contact' %}" id="contactForm" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label for="name" class="form-label">Your Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                    <div class="invalid-feedback">Please enter your name.</div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Your Email <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="form-group">
+                                <label for="subject" class="form-label">Subject <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="subject" name="subject" required>
+                                <div class="invalid-feedback">Please enter a subject.</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="form-group">
+                                <label for="message" class="form-label">Your Message <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                                <div class="invalid-feedback">Please enter your message.</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="privacyPolicy" required>
+                                <label class="form-check-label" for="privacyPolicy">
+                                    I agree to the <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>
+                                </label>
+                                <div class="invalid-feedback">You must agree before submitting.</div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="map-section">
+    <div class="container-fluid p-0">
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343008!2d-74.0042587242661!3d40.74076987932881!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259bf5c1654f3%3A0xc80f9cfce5383d5d!2sMadison%20Square%20Garden!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus" 
+                width="100%" 
+                height="450" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5 text-center text-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h2 class="mb-4">Have Any Questions?</h2>
+                <p class="lead mb-4">Feel free to contact us anytime. We're always happy to help!</p>
+                <a href="tel:{{ site_settings.phone|default:'+1234567890' }}" class="btn btn-light btn-lg me-3">
+                    <i class="fas fa-phone-alt me-2"></i> Call Us Now
+                </a>
+                <a href="mailto:{{ site_settings.email|default:'info@example.com' }}" class="btn btn-outline-light btn-lg">
+                    <i class="far fa-envelope me-2"></i> Email Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('{% static 'images/page-header-bg.jpg' %}') no-repeat center center/cover;
+        padding: 100px 0 60px;
+        color: #fff;
+    }
+    
+    .contact-section {
+        padding: 80px 0;
+    }
+    
+    .section-header .subtitle {
+        color: #7C9E2E;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 14px;
+        display: block;
+        margin-bottom: 10px;
+    }
+    
+    .section-header h2 {
+        color: #212529;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+    }
+    
+    .section-header h2:after {
+        content: '';
+        position: absolute;
+        width: 50px;
+        height: 3px;
+        background: #7C9E2E;
+        bottom: -10px;
+        left: 0;
+    }
+    
+    .contact-info-item {
+        margin-bottom: 30px;
+    }
+    
+    .contact-info-icon {
+        width: 50px;
+        height: 50px;
+        background: #f8f9fa;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        color: #007B38;
+    }
+    
+    .contact-info-text h4 {
+        font-size: 18px;
+        margin-bottom: 5px;
+        color: #212529;
+    }
+    
+    .contact-info-text p, 
+    .contact-info-text a {
+        color: #6c757d;
+        margin-bottom: 0;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+    
+    .contact-info-text a:hover {
+        color: #007B38;
+    }
+    
+    .social-links ul {
+        padding: 0;
+        margin: 0;
+    }
+    
+    .social-links li {
+        display: inline-block;
+        margin-right: 10px;
+    }
+    
+    .social-links a {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        line-height: 40px;
+        text-align: center;
+        background: #f8f9fa;
+        border-radius: 50%;
+        color: #6c757d;
+        transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+        background: #007B38;
+        color: #fff;
+        transform: translateY(-3px);
+    }
+    
+    .contact-form {
+        box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05);
+    }
+    
+    .form-control {
+        height: 50px;
+        border: 1px solid #eee;
+        border-radius: 5px;
+        padding: 10px 15px;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+        border-color: #007B38;
+        box-shadow: 0 0 0 0.25rem rgba(0, 123, 56, 0.25);
+    }
+    
+    textarea.form-control {
+        height: auto;
+        resize: none;
+    }
+    
+    .btn-primary {
+        background-color: #007B38;
+        border-color: #007B38;
+        padding: 12px 30px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+        background-color: #00622d;
+        border-color: #00622d;
+        transform: translateY(-2px);
+    }
+    
+    .btn-outline-light:hover {
+        color: #007B38;
+        background-color: #fff;
+    }
+    
+    .map-container {
+        position: relative;
+        overflow: hidden;
+        padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    }
+    
+    .map-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+    
+    .cta-section {
+        background: linear-gradient(rgba(0, 123, 56, 0.9), rgba(0, 123, 56, 0.9)), url('{% static 'images/cta-bg.jpg' %}') no-repeat center center/cover;
+    }
+    
+    @media (max-width: 991.98px) {
+        .contact-section {
+            padding: 60px 0;
+        }
+        
+        .contact-info {
+            margin-bottom: 50px;
+        }
+    }
+    
+    @media (max-width: 767.98px) {
+        .page-header {
+            padding: 80px 0 40px;
+        }
+        
+        .section-header h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .contact-form {
+            padding: 30px !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Form validation
+    (function () {
+        'use strict'
+        
+        // Fetch all the forms we want to apply custom Bootstrap validation styles to
+        var forms = document.querySelectorAll('.needs-validation')
+        
+        // Loop over them and prevent submission
+        Array.prototype.slice.call(forms)
+            .forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    
+                    form.classList.add('was-validated')
+                }, false)
+            })
+    })()
+    
+    // Form submission with AJAX
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (this.checkValidity()) {
+            const form = this;
+            const formData = new FormData(form);
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Sending...';
+            
+            // Submit form via AJAX
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Show success message
+                    const alert = document.createElement('div');
+                    alert.className = 'alert alert-success';
+                    alert.role = 'alert';
+                    alert.innerHTML = data.message || 'Your message has been sent successfully!';
+                    
+                    const formContainer = document.querySelector('.contact-form');
+                    formContainer.insertBefore(alert, formContainer.firstChild);
+                    
+                    // Reset form
+                    form.reset();
+                    form.classList.remove('was-validated');
+                } else {
+                    // Show error message
+                    const alert = document.createElement('div');
+                    alert.className = 'alert alert-danger';
+                    alert.role = 'alert';
+                    alert.innerHTML = data.message || 'Sorry, something went wrong. Please try again later.';
+                    
+                    const formContainer = document.querySelector('.contact-form');
+                    formContainer.insertBefore(alert, formContainer.firstChild);
+                }
+                
+                // Scroll to top of form
+                form.scrollIntoView({ behavior: 'smooth' });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                
+                // Show error message
+                const alert = document.createElement('div');
+                alert.className = 'alert alert-danger';
+                alert.role = 'alert';
+                alert.textContent = 'Sorry, something went wrong. Please try again later.';
+                
+                const formContainer = document.querySelector('.contact-form');
+                formContainer.insertBefore(alert, formContainer.firstChild);
+                
+                // Scroll to top of form
+                form.scrollIntoView({ behavior: 'smooth' });
+            })
+            .finally(() => {
+                // Reset button state
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+                
+                // Remove alert after 5 seconds
+                setTimeout(() => {
+                    const alerts = document.querySelectorAll('.alert');
+                    alerts.forEach(alert => {
+                        alert.style.transition = 'opacity 0.5s ease';
+                        alert.style.opacity = '0';
+                        setTimeout(() => alert.remove(), 500);
+                    });
+                }, 5000);
+            });
+        }
+    });
+</script>
+{% endblock %}
