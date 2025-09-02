@@ -1,14 +1,14 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from django.views.generic import ListView, DetailView, TemplateView
-from django.views.generic.edit import FormView
-from django.urls import reverse_lazy
-from django.contrib import messages
-from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from django.views.generic import TemplateView, ListView, DetailView, CreateView, UpdateView, DeleteView, FormView
+from django.urls import reverse_lazy, reverse
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib.messages.views import SuccessMessageMixin
 from django.utils import timezone
-
+from django.db import models
+from django.db.models import Q, Count
 from .models import (
     HomeContent, AboutContent, Service, BlogPost, 
-    Value, TeamMember, ContactSubmission, SiteSetting
+    Value, TeamMember, ContactSubmission, SiteSetting, Category
 )
 from .forms import ContactForm
 
@@ -44,16 +44,43 @@ class HomeView(TemplateView):
         context['home'] = home_content
         
         # Get featured services
-        context['services'] = Service.objects.filter(is_featured=True)[:3]
+        context['services'] = Service.objects.filter(is_featured=True)[:6]
         
-        # Get values
-        context['values'] = Value.objects.all()[:4]
+        # Get values (show default values if none exist)
+        values = list(Value.objects.all()[:4])
+        if not values:
+            values = [
+                Value(
+                    title='Sustainability',
+                    description='We are committed to environmental responsibility and sustainable practices.',
+                    icon='fas fa-leaf'
+                ),
+                Value(
+                    title='Integrity',
+                    description='We conduct our business with honesty, transparency, and ethical practices.',
+                    icon='fas fa-handshake'
+                ),
+                Value(
+                    title='Innovation',
+                    description='We embrace new technologies and creative solutions to drive progress.',
+                    icon='fas fa-lightbulb'
+                ),
+                Value(
+                    title='Community',
+                    description='We believe in building strong relationships with our clients and communities.',
+                    icon='fas fa-users'
+                )
+            ]
+        context['values'] = values
         
-        # Get latest blog posts
-        context['blog_posts'] = BlogPost.objects.filter(
+        # Get recent blog posts
+        context['recent_posts'] = BlogPost.objects.filter(
             is_published=True,
             published_date__lte=timezone.now()
         ).order_by('-published_date')[:3]
+        
+        # Add animation context
+        context['animate'] = True
         
         return context
 
@@ -135,10 +162,26 @@ class BlogPostListView(ListView):
     paginate_by = 6
     
     def get_queryset(self):
-        return BlogPost.objects.filter(
+        queryset = BlogPost.objects.filter(
             is_published=True,
             published_date__lte=timezone.now()
         ).order_by('-published_date')
+        
+        # Filter by category if specified
+        category_slug = self.request.GET.get('category')
+        if category_slug:
+            queryset = queryset.filter(categories__slug=category_slug)
+            
+        # Filter by search query if specified
+        search_query = self.request.GET.get('q')
+        if search_query:
+            queryset = queryset.filter(
+                Q(title__icontains=search_query) |
+                Q(content__icontains=search_query) |
+                Q(excerpt__icontains=search_query)
+            )
+            
+        return queryset
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -146,8 +189,20 @@ class BlogPostListView(ListView):
         context['page_title'] = "Our Blog"
         context['page_subtitle'] = "Latest news and insights about sustainable energy"
         
-        # Get recent posts for sidebar
-        context['recent_posts'] = self.get_queryset()[:5]
+        # Add recent posts for sidebar
+        context['recent_posts'] = BlogPost.objects.filter(
+            is_published=True,
+            published_date__lte=timezone.now()
+        ).order_by('-published_date')[:5]
+        
+        # Add categories with post counts for sidebar
+        context['categories'] = Category.objects.annotate(
+            post_count=Count('blogpost', filter=Q(blogpost__is_published=True))
+        ).filter(post_count__gt=0)
+        
+        # Add search query to context
+        context['search_query'] = self.request.GET.get('q', '')
+        context['current_category'] = self.request.GET.get('category', '')
         
         return context
 

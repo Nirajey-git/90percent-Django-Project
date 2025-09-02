@@ -3,147 +3,457 @@
 
 {% block content %}
 <!-- Hero Section -->
-<section class="hero d-flex align-items-center">
+<section class="hero py-5">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-lg-6">
-                <h1 class="display-4 fw-bold text-white mb-4">{{ home.title }}</h1>
-                {% if home.subtitle %}
-                    <p class="lead text-white mb-4">{{ home.subtitle }}</p>
-                {% endif %}
-                <div class="hero-btns">
-                    <a href="{% url 'website:services' %}" class="btn btn-primary btn-lg me-3">Our Services</a>
-                    <a href="{% url 'website:contact' %}" class="btn btn-outline-light btn-lg">Contact Us</a>
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <div class="hero-content">
+                    <h1 class="display-4 fw-bold mb-4">
+                        {{ home.title|default:"Leading the Way in Renewable Energy" }}
+                    </h1>
+                    <p class="lead text-muted mb-5">
+                        {% if home.subtitle %}
+                            {{ home.subtitle }}
+                        {% else %}
+                            Sustainable energy solutions for a greener tomorrow. Join us in building a sustainable future with innovative technology and expert solutions.
+                        {% endif %}
+                    </p>
+                    <div class="hero-btns d-flex flex-wrap">
+                        <a href="{% url 'website:services' %}" class="btn btn-primary btn-lg me-3 mb-3 mb-md-0">
+                            Our Services <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                        <a href="{% url 'website:contact' %}" class="btn btn-outline-primary btn-lg">
+                            Contact Us
+                        </a>
+                    </div>
                 </div>
             </div>
             <div class="col-lg-6">
-                {% if home.hero_image %}
-                    <img src="{{ home.hero_image.url }}" alt="{{ home.title }}" class="img-fluid">
-                {% else %}
-                    <img src="{% static 'images/hero-default.jpg' %}" alt="{{ home.title }}" class="img-fluid">
-                {% endif %}
+                <div class="hero-image position-relative">
+                    <div class="position-relative" style="z-index: 1;">
+                        {% if home.hero_image %}
+                            <img src="{{ home.hero_image.url }}" alt="{{ home.title }}" class="img-fluid rounded-4 shadow-lg">
+                        {% else %}
+                            <img src="{% static 'images/hero-default.jpg' %}" alt="{{ home.title }}" class="img-fluid rounded-4 shadow-lg">
+                        {% endif %}
+                    </div>
+                    <div class="position-absolute top-0 end-0 w-100 h-100 bg-primary rounded-4" style="z-index: 0; transform: translate(20px, 20px);"></div>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
 <!-- About Section -->
-<section class="about-section py-5">
+<section id="about" class="about-section py-6">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-lg-6">
-                {% if home.about_image %}
-                    <img src="{{ home.about_image.url }}" alt="About Us" class="img-fluid rounded">
-                {% else %}
-                    <img src="{% static 'images/about-default.jpg' %}" alt="About Us" class="img-fluid rounded">
-                {% endif %}
-            </div>
-            <div class="col-lg-6">
-                <h2 class="section-title">{{ home.about_title }}</h2>
-                <div class="about-content">
-                    {{ home.about_content|safe }}
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <div class="about-image position-relative">
+                    <div class="position-relative" style="z-index: 1;">
+                        {% if home.about_image %}
+                            <img src="{{ home.about_image.url }}" alt="About Us" class="img-fluid rounded-4 shadow-lg">
+                        {% else %}
+                            <img src="{% static 'images/about-default.jpg' %}" alt="About Us" class="img-fluid rounded-4 shadow-lg">
+                        {% endif %}
+                    </div>
+                    <div class="experience-box bg-primary text-white p-4 rounded-3 shadow-lg">
+                        <h3 class="text-white mb-0 display-4 fw-bold">10+</h3>
+                        <p class="mb-0 fw-medium">Years Experience</p>
+                    </div>
+                    <div class="position-absolute bottom-0 end-0 w-100 h-100 bg-light rounded-4" style="z-index: 0; transform: translate(-20px, 20px);"></div>
                 </div>
-                <a href="{% url 'website:about' %}" class="btn btn-outline-primary mt-3">Read More</a>
+            </div>
+            <div class="col-lg-6 ps-lg-5">
+                <div class="section-header mb-4">
+                    <span class="subtitle text-primary fw-bold mb-2 d-inline-block">About Us</span>
+                    <h2 class="section-title display-4 fw-bold mb-4">
+                        {{ home.about_title|default:"We Are Committed to a Greener Future" }}
+                    </h2>
+                </div>
+                <div class="about-content mb-5">
+                    {% if home.about_content %}
+                        <p class="lead text-muted mb-4">{{ home.about_content|safe|truncatewords:50 }}</p>
+                    {% else %}
+                        <p class="lead text-muted mb-4">We are dedicated to providing innovative and sustainable energy solutions that help reduce carbon footprints and promote environmental responsibility. Our team of experts is committed to delivering high-quality services tailored to your needs.</p>
+                        <ul class="about-features list-unstyled row g-3">
+                            <li class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-soft-primary rounded-circle p-2 me-3">
+                                        <i class="fas fa-check text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-1">100% Renewable</h5>
+                                        <p class="small text-muted mb-0">Clean energy solutions</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-soft-primary rounded-circle p-2 me-3">
+                                        <i class="fas fa-check text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-1">Expert Team</h5>
+                                        <p class="small text-muted mb-0">Certified professionals</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-soft-primary rounded-circle p-2 me-3">
+                                        <i class="fas fa-check text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-1">24/7 Support</h5>
+                                        <p class="small text-muted mb-0">Always here to help</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-soft-primary rounded-circle p-2 me-3">
+                                        <i class="fas fa-check text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-1">Affordable</h5>
+                                        <p class="small text-muted mb-0">Competitive pricing</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    {% endif %}
+                </div>
+                <a href="{% url 'website:about' %}" class="btn btn-primary btn-lg px-4">
+                    Learn More <i class="fas fa-arrow-right ms-2"></i>
+                </a>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Services Section -->
-<section class="services-section py-5 bg-light">
+<section id="services" class="services-section py-6 bg-light">
     <div class="container">
-        <div class="section-header text-center mb-5">
-            <h2 class="section-title">Our Services</h2>
-            <p class="section-subtitle">We offer a wide range of services to meet your needs</p>
+        <div class="section-header text-center mb-6">
+            <span class="subtitle text-primary fw-bold mb-2 d-inline-block">Our Services</span>
+            <h2 class="section-title display-4 fw-bold mb-4">Comprehensive Energy Solutions</h2>
+            <p class="lead text-muted mx-auto" style="max-width: 700px;">
+                We provide innovative and sustainable energy solutions tailored to your specific needs and requirements.
+            </p>
         </div>
+        
         <div class="row g-4">
-            {% for service in services %}
-            <div class="col-md-4">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="{{ service.icon }}"></i>
+            {% for service in services|slice:":6" %}
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card bg-white p-5 rounded-4 h-100 d-flex flex-column transition-all hover-shadow">
+                    <div class="service-icon d-inline-flex align-items-center justify-content-center bg-soft-primary rounded-3 mb-4" style="width: 80px; height: 80px;">
+                        <i class="{{ service.icon|default:'fas fa-solar-panel' }} fs-2 text-primary"></i>
                     </div>
-                    <h3>{{ service.title }}</h3>
-                    <p>{{ service.description|truncatewords:20 }}</p>
-                    <a href="{% url 'website:service_detail'%} service.slug %}" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    <div class="service-content flex-grow-1">
+                        <h3 class="h4 mb-3 fw-bold">{{ service.title }}</h3>
+                        <p class="text-muted mb-4">
+                            {{ service.short_description|default:'Professional service with guaranteed results and exceptional quality.'|truncatewords:25 }}
+                        </p>
+                    </div>
+                    <a href="{% url 'website:service_detail' slug=service.slug %}" class="btn btn-link text-primary p-0 align-self-start text-decoration-none d-flex align-items-center fw-medium">
+                        Read More <i class="fas fa-arrow-right ms-2 transition-all"></i>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <!-- Default services if none exist in the database -->
+            {% for i in "123456" %}
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card bg-white p-5 rounded-4 h-100 d-flex flex-column transition-all hover-shadow">
+                    <div class="service-icon d-inline-flex align-items-center justify-content-center bg-soft-primary rounded-3 mb-4" style="width: 80px; height: 80px;">
+                        <i class="fas {% cycle 'fa-solar-panel' 'fa-wind' 'fa-bolt' 'fa-sun' 'fa-battery-full' 'fa-leaf' %} fs-2 text-primary"></i>
+                    </div>
+                    <div class="service-content flex-grow-1">
+                        <h3 class="h4 mb-3 fw-bold">{% cycle 'Solar Energy' 'Wind Power' 'Energy Storage' 'Solar Panels' 'Battery Solutions' 'Green Energy' %}</h3>
+                        <p class="text-muted mb-4">
+                            Professional service with guaranteed results and exceptional quality. Our experts will help you achieve your energy goals with sustainable solutions.
+                        </p>
+                    </div>
+                    <a href="#" class="btn btn-link text-primary p-0 align-self-start text-decoration-none d-flex align-items-center fw-medium">
+                        Read More <i class="fas fa-arrow-right ms-2 transition-all"></i>
+                    </a>
                 </div>
             </div>
             {% endfor %}
+            {% endfor %}
         </div>
-        <div class="text-center mt-5">
-            <a href="{% url 'website:services'%} %}" class="btn btn-primary">View All Services</a>
+        
+        <div class="text-center mt-6">
+            <a href="{% url 'website:services' %}" class="btn btn-primary btn-lg px-5">View All Services</a>
         </div>
     </div>
 </section>
 
 <!-- Values Section -->
-<section class="values-section py-5">
+<section id="values" class="values-section py-6">
     <div class="container">
-        <div class="section-header text-center mb-5">
-            <h2 class="section-title">Our Values</h2>
-            <p class="section-subtitle">What drives us to deliver excellence</p>
+        <div class="section-header text-center mb-6">
+            <span class="subtitle text-primary fw-bold mb-2 d-inline-block">Our Values</span>
+            <h2 class="section-title display-4 fw-bold mb-4">What We Stand For</h2>
+            <p class="lead text-muted mx-auto" style="max-width: 700px;">
+                Our core values guide everything we do and shape our company culture.
+            </p>
         </div>
+        
         <div class="row g-4">
             {% for value in values %}
-            <div class="col-md-3">
-                <div class="value-card text-center">
-                    <div class="value-icon">
-                        <i class="{{ value.icon }}"></i>
+            <div class="col-lg-3 col-md-6">
+                <div class="value-card bg-white p-5 rounded-4 h-100 text-center transition-all hover-shadow">
+                    <div class="value-icon d-inline-flex align-items-center justify-content-center bg-soft-primary rounded-3 mb-4" style="width: 80px; height: 80px; margin: 0 auto;">
+                        <i class="{{ value.icon|default:'fas fa-star' }} fs-2 text-primary"></i>
                     </div>
-                    <h3>{{ value.title }}</h3>
-                    <p>{{ value.description|truncatewords:15 }}</p>
+                    <h3 class="h4 mb-3 fw-bold">{{ value.title }}</h3>
+                    <p class="text-muted mb-0">
+                        {{ value.description|truncatewords:20 }}
+                    </p>
+                </div>
+            </div>
+            {% empty %}
+            <!-- Default values if none exist in the database -->
+            <div class="col-lg-3 col-md-6">
+                <div class="value-card bg-white p-5 rounded-4 h-100 text-center transition-all hover-shadow">
+                    <div class="value-icon d-inline-flex align-items-center justify-content-center bg-soft-primary rounded-3 mb-4" style="width: 80px; height: 80px; margin: 0 auto;">
+                        <i class="fas fa-leaf fs-2 text-primary"></i>
+                    </div>
+                    <h3 class="h4 mb-3 fw-bold">Sustainability</h3>
+                    <p class="text-muted mb-0">
+                        Committed to environmental responsibility and sustainable practices in all our operations.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="value-card bg-white p-5 rounded-4 h-100 text-center transition-all hover-shadow">
+                    <div class="value-icon d-inline-flex align-items-center justify-content-center bg-soft-primary rounded-3 mb-4" style="width: 80px; height: 80px; margin: 0 auto;">
+                        <i class="fas fa-handshake fs-2 text-primary"></i>
+                    </div>
+                    <h3 class="h4 mb-3 fw-bold">Integrity</h3>
+                    <p class="text-muted mb-0">
+                        We conduct our business with honesty, transparency, and ethical practices.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="value-card bg-white p-5 rounded-4 h-100 text-center transition-all hover-shadow">
+                    <div class="value-icon d-inline-flex align-items-center justify-content-center bg-soft-primary rounded-3 mb-4" style="width: 80px; height: 80px; margin: 0 auto;">
+                        <i class="fas fa-lightbulb fs-2 text-primary"></i>
+                    </div>
+                    <h3 class="h4 mb-3 fw-bold">Innovation</h3>
+                    <p class="text-muted mb-0">
+                        We embrace new technologies and creative solutions to drive progress.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="value-card bg-white p-5 rounded-4 h-100 text-center transition-all hover-shadow">
+                    <div class="value-icon d-inline-flex align-items-center justify-content-center bg-soft-primary rounded-3 mb-4" style="width: 80px; height: 80px; margin: 0 auto;">
+                        <i class="fas fa-users fs-2 text-primary"></i>
+                    </div>
+                    <h3 class="h4 mb-3 fw-bold">Community</h3>
+                    <p class="text-muted mb-0">
+                        We believe in building strong relationships with our clients and communities.
+                    </p>
                 </div>
             </div>
             {% endfor %}
+        </div>
+        
+        <div class="text-center mt-6">
+            <a href="{% url 'website:blog_list' %}" class="btn btn-primary btn-lg px-5">View All Articles</a>
         </div>
     </div>
 </section>
 
 <!-- Blog Section -->
-<section class="blog-section py-5 bg-light">
+<section id="blog" class="blog-section py-6 bg-light">
     <div class="container">
-        <div class="section-header d-flex justify-content-between align-items-center mb-5">
-            <div>
-                <h2 class="section-title">Latest News</h2>
-                <p class="section-subtitle">Stay updated with our latest articles</p>
-            </div>
-            <a href="{% url 'website:blog_list'%} %}" class="btn btn-outline-primary">View All</a>
+        <div class="section-header text-center mb-6">
+            <span class="subtitle text-primary fw-bold mb-2 d-inline-block">Latest News</span>
+            <h2 class="section-title display-4 fw-bold mb-4">Insights & Updates</h2>
+            <p class="lead text-muted mx-auto" style="max-width: 700px;">
+                Stay updated with the latest news, articles, and insights from our team of experts.
+            </p>
         </div>
+        
         <div class="row g-4">
             {% for post in recent_posts %}
-            <div class="col-md-4">
-                <div class="blog-card">
+            <div class="col-lg-4 col-md-6">
+                <div class="blog-card h-100 bg-white rounded-4 overflow-hidden transition-all hover-shadow">
                     <div class="blog-image">
                         {% if post.featured_image %}
-                            <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="img-fluid">
+                            <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
                         {% else %}
-                            <img src="{% static 'images/blog-default.jpg' %}" alt="{{ post.title }}" class="img-fluid">
+                            <img src="{% static 'images/blog-default.jpg' %}" alt="{{ post.title }}">
                         {% endif %}
                         <div class="blog-date">
                             <span class="day">{{ post.published_date|date:"d" }}</span>
                             <span class="month">{{ post.published_date|date:"M" }}</span>
                         </div>
                     </div>
-                    <div class="blog-content">
-                        <h3><a href="{% url 'website:blog_detail'%} post.slug %}">{{ post.title }}</a></h3>
-                        <p>{{ post.excerpt|default:post.content|truncatewords:20|safe }}</p>
-                        <a href="{% url 'website:blog_detail'%} post.slug %}" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    <div class="blog-content p-5">
+                        <div class="blog-meta mb-3">
+                            <span class="d-inline-flex align-items-center me-4">
+                                <i class="far fa-user me-2 text-primary"></i>
+                                <span class="text-muted">{{ post.author.get_full_name|default:post.author.username }}</span>
+                            </span>
+                            <span class="d-inline-flex align-items-center">
+                                <i class="far fa-clock me-2 text-primary"></i>
+                                <span class="text-muted">{{ post.published_date|timesince }} ago</span>
+                            </span>
+                        </div>
+                        <h3 class="h4 mb-3 fw-bold">
+                            <a href="{% url 'website:blog_detail' slug=post.slug %}" class="text-decoration-none text-dark hover-text-primary">
+                                {{ post.title }}
+                            </a>
+                        </h3>
+                        <p class="text-muted mb-4">
+                            {{ post.excerpt|default:post.content|striptags|truncatewords:25 }}
+                        </p>
+                        <a href="{% url 'website:blog_detail' slug=post.slug %}" class="btn btn-link text-primary p-0 text-decoration-none d-inline-flex align-items-center fw-medium">
+                            Read More <i class="fas fa-arrow-right ms-2 transition-all"></i>
+                        </a>
                     </div>
                 </div>
             </div>
+            {% empty %}
+            <div class="col-lg-4 col-md-6">
+                <div class="blog-card h-100 bg-white rounded-4 overflow-hidden transition-all hover-shadow">
+                    <div class="blog-image">
+                        <img src="{% static 'images/blog-1.jpg' %}" alt="The Future of Renewable Energy">
+                        <div class="blog-date">
+                            <span class="day">15</span>
+                            <span class="month">Jun</span>
+                        </div>
+                    </div>
+                    <div class="blog-content p-5">
+                        <div class="blog-meta mb-3">
+                            <span class="d-inline-flex align-items-center me-4">
+                                <i class="far fa-user me-2 text-primary"></i>
+                                <span class="text-muted">Admin</span>
+                            </span>
+                            <span class="d-inline-flex align-items-center">
+                                <i class="far fa-clock me-2 text-primary"></i>
+                                <span class="text-muted">2 days ago</span>
+                            </span>
+                        </div>
+                        <h3 class="h4 mb-3 fw-bold">
+                            <a href="#" class="text-decoration-none text-dark hover-text-primary">
+                                The Future of Renewable Energy in 2023
+                            </a>
+                        </h3>
+                        <p class="text-muted mb-4">
+                            Discover the latest trends and innovations in renewable energy that are shaping our future and helping to create a more sustainable world.
+                        </p>
+                        <a href="#" class="btn btn-link text-primary p-0 text-decoration-none d-inline-flex align-items-center fw-medium">
+                            Read More <i class="fas fa-arrow-right ms-2 transition-all"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="blog-card h-100 bg-white rounded-4 overflow-hidden transition-all hover-shadow">
+                    <div class="blog-image">
+                        <img src="{% static 'images/blog-2.jpg' %}" alt="How Solar Panels Can Save You Money">
+                        <div class="blog-date">
+                            <span class="day">10</span>
+                            <span class="month">Jun</span>
+                        </div>
+                    </div>
+                    <div class="blog-content p-5">
+                        <div class="blog-meta mb-3">
+                            <span class="d-inline-flex align-items-center me-4">
+                                <i class="far fa-user me-2 text-primary"></i>
+                                <span class="text-muted">Admin</span>
+                            </span>
+                            <span class="d-inline-flex align-items-center">
+                                <i class="far fa-clock me-2 text-primary"></i>
+                                <span class="text-muted">1 week ago</span>
+                            </span>
+                        </div>
+                        <h3 class="h4 mb-3 fw-bold">
+                            <a href="#" class="text-decoration-none text-dark hover-text-primary">
+                                How Solar Panels Can Save You Money
+                            </a>
+                        </h3>
+                        <p class="text-muted mb-4">
+                            Learn how investing in solar panels can significantly reduce your energy bills and provide long-term savings for your household or business.
+                        </p>
+                        <a href="#" class="btn btn-link text-primary p-0 text-decoration-none d-inline-flex align-items-center fw-medium">
+                            Read More <i class="fas fa-arrow-right ms-2 transition-all"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="blog-card h-100 bg-white rounded-4 overflow-hidden transition-all hover-shadow">
+                    <div class="blog-image">
+                        <img src="{% static 'images/blog-3.jpg' %}" alt="The Benefits of Wind Energy">
+                        <div class="blog-date">
+                            <span class="day">05</span>
+                            <span class="month">Jun</span>
+                        </div>
+                    </div>
+                    <div class="blog-content p-5">
+                        <div class="blog-meta mb-3">
+                            <span class="d-inline-flex align-items-center me-4">
+                                <i class="far fa-user me-2 text-primary"></i>
+                                <span class="text-muted">Admin</span>
+                            </span>
+                            <span class="d-inline-flex align-items-center">
+                                <i class="far fa-clock me-2 text-primary"></i>
+                                <span class="text-muted">2 weeks ago</span>
+                            </span>
+                        </div>
+                        <h3 class="h4 mb-3 fw-bold">
+                            <a href="#" class="text-decoration-none text-dark hover-text-primary">
+                                The Benefits of Wind Energy
+                            </a>
+                        </h3>
+                        <p class="text-muted mb-4">
+                            Explore how wind energy is becoming an increasingly important part of the global renewable energy mix and its benefits for the environment.
+                        </p>
+                </div>
+            </div>
             {% endfor %}
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{% url 'website:blog_list' %}" class="btn btn-primary">View All Articles</a>
         </div>
     </div>
 </section>
 
 <!-- CTA Section -->
-<section class="cta-section py-5 text-white text-center">
+<section id="cta" class="cta-section">
     <div class="container">
-        <h2 class="mb-4">Ready to get started?</h2>
-        <p class="lead mb-4">Contact us today to learn more about our services and how we can help you achieve your goals.</p>
-        <a href="{% url 'website:contact'%} %}" class="btn btn-light btn-lg">Get in Touch</a>
+        <div class="row justify-content-center">
+            <div class="col-lg-10 text-center">
+                <div class="bg-white rounded-4 p-4 p-md-5 shadow">
+                    <span class="badge bg-soft-primary text-primary mb-4">Get Started</span>
+                    <h2 class="mb-4">Ready to Go Solar?</h2>
+                    <p class="mb-5">
+                        Join thousands of satisfied customers who have already made the switch to clean, renewable energy. 
+                        Get a free consultation and see how much you can save with our solar solutions.
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="{% url 'website:contact' %}" class="btn btn-primary">
+                            Get Free Quote <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="{% url 'website:services' %}" class="btn btn-outline-primary">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
+
 {% endblock %}
 
 {% block extra_css %}
